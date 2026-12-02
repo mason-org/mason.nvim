@@ -130,6 +130,8 @@ local function fetch(url, opts)
             opts.data and { "-d", "@-" } or vim.NIL,
             opts.out_file and { "-o", opts.out_file } or vim.NIL,
             { "--connect-timeout", TIMEOUT_SECONDS },
+            { "--speed-limit", 1 },
+            { "--speed-time", TIMEOUT_SECONDS },
             url,
             on_spawn = a.scope(function(_, stdio)
                 local stdin = stdio[1]
