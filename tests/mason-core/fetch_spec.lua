@@ -65,6 +65,8 @@ describe("fetch", function()
             vim.NIL, -- data
             vim.NIL, -- out file
             match.same { "--connect-timeout", 30 },
+            match.same { "--speed-limit", 1 },
+            match.same { "--speed-time", 30 },
             "https://api.github.com",
             on_spawn = match.is_function(),
         })
@@ -116,6 +118,8 @@ describe("fetch", function()
             vim.NIL, -- data
             match.same { "-o", "/test.json" },
             match.same { "--connect-timeout", 30 },
+            match.same { "--speed-limit", 1 },
+            match.same { "--speed-time", 30 },
             "https://api.github.com/data",
             on_spawn = match.is_function(),
         })
